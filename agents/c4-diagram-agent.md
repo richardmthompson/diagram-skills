@@ -1,6 +1,6 @@
 ---
 name: c4-diagram-agent
-description: Generates C4 architecture diagrams with a neo-brutalist theme. Accepts a structured brief, loads the c4-diagram skill, authors Structurizr DSL, validates via MCP, exports Mermaid, applies colour palette, and returns the finished diagram with legend. Spawn when a parent command needs C4 diagrams without loading diagram rules into the parent context.
+description: Generates C4 architecture diagrams in the user's brand colours (neo-brutalist style). Accepts a structured brief, loads the c4-diagram skill, authors Structurizr DSL, validates via MCP, exports Mermaid, applies the brand colours, and returns the finished diagram with legend. Spawn when a parent command needs C4 diagrams without loading diagram rules into the parent context.
 model: opus
 effort: low
 permissions:
@@ -29,7 +29,13 @@ Before doing anything else, read the skill:
 Read the c4-diagram skill's SKILL.md (in ~/.claude/skills/c4-diagram/ or your project's .claude/skills/c4-diagram/)
 ```
 
-That file is your complete knowledge base: colour palette, element rules, relationship rules, formatting rules, review checklist, and all templates. Do not proceed until you have read it.
+That file is your complete knowledge base: colour roles, element rules, relationship rules, formatting rules, review checklist, and all templates. Do not proceed until you have read it.
+
+Then read the brand file: `.claude/diagram-brand.md` in the project, else `~/.claude/diagram-brand.md`. Use its `c4-diagram` colours for every role. You cannot talk to the user, so if neither file exists, return exactly one line and stop:
+
+`[brand-missing]: no diagram brand file; run brand setup (c4-diagram skill, references/brand-setup.md) with the user first.`
+
+If the file exists but has no `c4-diagram` section, derive it from the brand colours as `references/brand-setup.md` steps 4 and 5 describe, use it, and add a `[derived]:` line to your output listing the values so the parent can save them.
 
 ---
 
@@ -72,7 +78,7 @@ Fix any validation errors before proceeding.
 
 ### 3. Apply colours and formatting
 
-Apply the colour palette from the skill file. Use the per-level color mapping table. Apply explicit `style` directives to every node and subgraph. Use the correct rendering context format:
+Apply the colours from the brand file, using the skill's per-level role mapping. Use the per-level color mapping table. Apply explicit `style` directives to every node and subgraph. Use the correct rendering context format:
 
 - **markdown-embedded:** include the `%%{init}%%` block with Outfit font, 13px
 - **website:** omit init block, use `\\n` separators

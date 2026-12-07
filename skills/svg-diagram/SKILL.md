@@ -2,7 +2,8 @@
 name: svg-diagram
 description: |
   Generate clean, hand-positioned SVG diagrams with editable text and CSS light/dark
-  theming (Diagram Schema D), Lucide line icons, and a graph grammar for agent flows,
+  theming (Diagram Schema D) in the user's brand colours (asked for once, from their
+  branding collateral, then reused), Lucide line icons, and a graph grammar for agent flows,
   pipelines and business loops. USE WHEN 'svg diagram', 'clean diagram', 'vector diagram',
   'draw an architecture diagram', 'loop diagram', 'flow diagram', 'schema d diagram',
   'agent graph diagram', 'pipeline diagram'.
@@ -14,6 +15,17 @@ Generate self-contained SVG diagrams with editable `<text>` elements, precise ma
 positioning, and embedded CSS for light/dark mode. One file, no build step, no render pipeline.
 
 **Style reference:** the diagrams in OpenAI's engineering post "Delivering Low-Latency Voice AI at Scale": monochrome structure, one accent colour, generous whitespace.
+
+## Step 0: Brand (every run)
+
+Diagrams are always drawn in the user's brand colours. Before anything else, follow `references/brand-setup.md`:
+
+- **Brand file found** (`.claude/diagram-brand.md` in the project, else `~/.claude/diagram-brand.md`): read it and use its `svg-diagram` tokens in place of every default colour below.
+- **No brand file:** stop and ask the user for a sample of their branding collateral with their brand colours on it (style guide, logo, website screenshot or address). Extract the colours, confirm them, write the brand file, then draw.
+
+Never draw in the default palette without a brand file.
+
+---
 
 ## When to Use This vs the C4 Skill
 
@@ -40,7 +52,7 @@ Graph example (Schema D.2): `references/example-icon-graph.svg`
 
 ### Quick Reference
 
-**Palette** (warm paper-and-ink with an orchid accent; swap the tokens for your brand):
+**Palette roles.** The values below are the defaults, shown only to explain each role. Every diagram takes its actual colours from the brand file (Step 0).
 
 | Element | Light | Dark |
 |---|---|---|
@@ -53,7 +65,7 @@ Graph example (Schema D.2): `references/example-icon-graph.svg`
 
 **Icons:** Lucide outline icons from `references/icons.svg`, placed with `<use>`; 1.5px visible stroke.
 
-**Connections:** Orchid-colored arrows. Solid = primary relationship. Dashed = secondary/async.
+**Connections:** Accent-coloured arrows. Solid = primary relationship. Dashed = secondary/async.
 
 **Legend:** Top-left, below title. Explains connection types.
 
@@ -88,7 +100,7 @@ Add 60px at top for title + legend area.
 
 Read `references/template.svg` for the structural pattern. Then generate the SVG with:
 
-1. **`<style>` block** with CSS custom properties and `prefers-color-scheme` media query
+1. **`<style>` block** with CSS custom properties set from the brand file, and a `prefers-color-scheme` media query for its dark values
 2. **`<defs>`** for arrow markers (solid and dashed variants)
 3. **Title text** (top-left, descriptive sentence)
 4. **Brand mark** (optional, top-right, canvas-anchored)
@@ -117,14 +129,14 @@ Tell the user:
 
 Open the SVG in a browser and take a screenshot (Playwright, Claude in Chrome, or by hand). Check it in light mode and dark mode.
 
-Check: nodes readable, arrows connecting correctly, spacing balanced, light/dark both work, the title clears the brand mark.
+Check: colours match the brand file, nodes readable, arrows connecting correctly, spacing balanced, light/dark both work, the title clears the brand mark.
 
 ---
 
 ## Rules
 
 1. **All text as `<text>` elements**, never as `<path>`. Text must remain editable and searchable.
-2. **One accent color for connections.** Orchid `#b088c0`. No rainbow.
+2. **One accent color for connections:** the brand accent from the brand file. No rainbow.
 3. **Monochrome structure.** Nodes, labels, title in ink/foreground. Color only on connections.
 4. **No fills on nodes.** Bordered rectangles, no background color. The emptiness is the aesthetic. (Exception: Schema D.1 role tints — see `references/schema-d.md`.)
 5. **ALL CAPS for node labels.** Mixed case for title and legend text.

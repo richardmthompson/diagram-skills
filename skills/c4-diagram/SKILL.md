@@ -1,6 +1,6 @@
 ---
 name: c4-diagram
-description: Generate C4 architecture diagrams (Structurizr DSL or Mermaid) with a neo-brutalist theme. MUST INVOKE before creating or editing ANY mermaid diagram showing system architecture, containers, components, or deployment topology — even if the user never says "C4". USE WHEN 'c4 diagram', 'architecture diagram', 'container diagram', 'system context', 'deployment diagram', 'mermaid architecture'.
+description: Generate C4 architecture diagrams (Structurizr DSL or Mermaid) in the user's brand colours (neo-brutalist style). On first use it asks for branding collateral and saves the brand. MUST INVOKE before creating or editing ANY mermaid diagram showing system architecture, containers, components, or deployment topology — even if the user never says "C4". USE WHEN 'c4 diagram', 'architecture diagram', 'container diagram', 'system context', 'deployment diagram', 'mermaid architecture'.
 ---
 
 # C4 Diagram Generator
@@ -13,11 +13,23 @@ Make every C4 diagram the same way, so the recurring failures stop: asterisks re
 
 **Client-facing versus internal diagrams.** Proposal diagrams shown to a client stay technology-neutral (name components by responsibility), while the C4 rules require technology on every container. Keep the client-facing diagram neutral and carry the technology on an internal twin of the same diagram.
 
+## Step 0: Brand (every run)
+
+Diagrams are always drawn in the user's brand colours. Before anything else, follow `references/brand-setup.md`:
+
+- **Brand file found** (`.claude/diagram-brand.md` in the project, else `~/.claude/diagram-brand.md`): read it and use its `c4-diagram` roles in place of every hex value in this file. The palette tables below say which role each colour plays; the brand file says what the colour is.
+- **No brand file:** stop and ask the user for a sample of their branding collateral with their brand colours on it (style guide, logo, website screenshot or address). Extract the colours, confirm them, write the brand file, then draw.
+
+Never draw in the default palette without a brand file.
+
+---
+
 ## Canonical References
 
 | Document | What It Governs |
 |----------|-----------------|
 | `references/c4-guidelines.md` | C4 methodology, element rules, relationship rules, review checklist |
+| `references/brand-setup.md` | First-run brand capture and the brand file every diagram uses |
 | Structurizr MCP (`https://mcp.structurizr.com/mcp`) | DSL validation and export to Mermaid (Path A) |
 
 ---
@@ -549,7 +561,7 @@ Run through before considering any diagram done. Adapted from C4 guidelines sect
 **General:**
 - [ ] Diagram has a title (type + scope)?
 - [ ] Diagram has a legend (diagramLegend array or markdown table)?
-- [ ] Colors used are from the palette above?
+- [ ] Colors come from the brand file, by role?
 
 **Elements:**
 - [ ] Every element has a name?

@@ -44,6 +44,13 @@ claude mcp add structurizr -- npx mcp-remote https://mcp.structurizr.com/mcp
 
 Restart Claude Code. Both skills trigger on their own when you ask for a diagram; you can also name them ("use svg-diagram").
 
+## First run: your brand
+
+The first time either skill runs, it stops and asks for a sample of your branding collateral: a style guide, your logo, a screenshot of your website, or just its address. It pulls out your brand colours, shows them to you to confirm, checks they are readable, and saves them to `~/.claude/diagram-brand.md`. From then on every diagram, from both skills, is drawn in those colours.
+
+- To brand one project differently (a client's diagrams in the client's colours), choose "client" when asked; the file goes in that project's `.claude/` folder and wins there.
+- To change your brand, edit the file. To start over, delete it and the next diagram asks again.
+
 ## How VOX uses them
 
 ### 1. Mapping a business process (svg-diagram)
@@ -117,12 +124,14 @@ diamond     = a decision          bare icon = where work enters or leaves
 skills/
   svg-diagram/
     SKILL.md                     the workflow and rules
+    references/brand-setup.md    first-run brand capture (same file in both skills)
     references/schema-d.md       full visual grammar (D, D.1 sets, D.2 graphs)
     references/template.svg      starting point for a simple diagram
     references/example-icon-graph.svg   worked agent-graph example
     references/icons.svg         87 Lucide line icons (open in a browser to browse)
   c4-diagram/
-    SKILL.md                     palette, templates, checklist, rendering contexts
+    SKILL.md                     colour roles, templates, checklist, rendering contexts
+    references/brand-setup.md    first-run brand capture
     references/c4-guidelines.md  the C4 method this skill enforces
 agents/
   c4-diagram-agent.md            subagent that runs the C4 skill in isolation
@@ -130,7 +139,7 @@ agents/
 
 ## Make it yours
 
-The palettes are defaults, not brand rules. In `svg-diagram`, swap the hex values in the `:root` tokens (`references/schema-d.md`, Design Tokens) and add your own logo in the optional top-right slot. In `c4-diagram`, the colour table maps roles to colours; change the colours and keep the roles.
+Colours come from your brand file (see First run), so there is nothing to edit in the skills themselves. The hex values in the skill files only document which role each colour plays. If you supplied a logo, `svg-diagram` can place it in the optional top-right slot.
 
 ## Credits
 

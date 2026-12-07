@@ -8,7 +8,7 @@ precision geometry, no decoration, deterministic output.
 
 ## Design Tokens
 
-A warm paper-and-ink palette with an orchid accent; swap the hex values for your own brand. Two modes via `prefers-color-scheme`.
+The values below are the defaults and only show each token's role. The actual values come from the user's brand file (`brand-setup.md`). Two modes via `prefers-color-scheme`.
 
 ### Light Mode
 
