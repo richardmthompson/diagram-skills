@@ -1,0 +1,151 @@
+<svg viewBox="0 0 1100 580" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    :root {
+      --stroke: #2c1810;
+      --stroke-light: #564a42;
+      --accent: #b088c0;
+      --accent-dark: #8a60a8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --stroke: #E7DFD4;
+        --stroke-light: #A39789;
+      }
+    }
+    .node-rect { fill: none; stroke: var(--stroke); stroke-width: 1; }
+    .node-label { font-family: 'JetBrains Mono', 'SF Mono', monospace; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; fill: var(--stroke); }
+    .mid { text-anchor: middle; }
+    .icon { fill: none; stroke: var(--stroke); stroke-linecap: round; stroke-linejoin: round; }
+    .icon-24 { stroke-width: 1.5; }
+    .icon-28 { stroke-width: 1.29; }
+    .icon-32 { stroke-width: 1.125; }
+    .title { font-family: 'JetBrains Mono', 'SF Mono', monospace; font-size: 24px; font-weight: 700; letter-spacing: -0.5px; fill: var(--stroke); }
+    .subtitle { font-family: 'JetBrains Mono', 'SF Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; fill: var(--stroke-light); }
+    .logo-text { font-family: 'JetBrains Mono', 'SF Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: -0.3px; fill: var(--stroke); }
+    .legend-label { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; fill: var(--stroke-light); }
+    .conn-solid { fill: none; stroke: var(--accent); stroke-width: 1; }
+    .conn-dashed { fill: none; stroke: var(--accent-dark); stroke-width: 1; stroke-dasharray: 4 3; }
+    .junction { fill: none; stroke: var(--accent); stroke-width: 1; }
+    .edge-label { font-family: 'JetBrains Mono', 'SF Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--stroke-light); }
+    .strip-rule { stroke: var(--stroke); stroke-width: 1; }
+    .strip-div { stroke: var(--stroke); stroke-width: 1; opacity: 0.5; }
+  </style>
+
+  <defs>
+    <marker id="arrow-solid-end" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0.5 L5,3 L0,5.5" fill="none" stroke="var(--accent)" stroke-width="1"/>
+    </marker>
+    <marker id="arrow-dashed-end" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0.5 L5,3 L0,5.5" fill="none" stroke="var(--accent-dark)" stroke-width="1"/>
+    </marker>
+    <!-- Icons: Lucide (lucide.dev), ISC License, (c) Lucide Icons and Contributors. Source: references/icons.svg -->
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></symbol>
+    <symbol id="i-file-search" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3 15 18"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+    <symbol id="i-id-card" viewBox="0 0 24 24"><path d="M13 19a4 4 0 00-8 0"/><path d="M16 10h2"/><path d="M16 14h2"/><circle cx="9" cy="12" r="3"/><rect x="2" y="5" width="20" height="14" rx="2"/></symbol>
+    <symbol id="i-files" viewBox="0 0 24 24"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></symbol>
+    <symbol id="i-signpost" viewBox="0 0 24 24"><path d="M12 13v8"/><path d="M12 3v3"/><path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></symbol>
+  </defs>
+
+  <!-- ===== BRAND MARK (optional): your logo here, top-right, canvas-anchored at width - 84; see schema-d.md section 3 ===== -->
+
+  <!-- ===== TITLE ===== -->
+  <text x="40" y="44" class="title">Support Triage Agent</text>
+  <text x="40" y="66" class="subtitle">Classify once, route by risk, verify before anything is sent</text>
+
+  <!-- ===== LEGEND ===== -->
+  <line x1="40" y1="92" x2="70" y2="92" class="conn-solid" marker-end="url(#arrow-solid-end)"/>
+  <text x="80" y="96" class="legend-label">Ticket flow</text>
+  <line x1="40" y1="112" x2="70" y2="112" class="conn-dashed" marker-end="url(#arrow-dashed-end)"/>
+  <text x="80" y="116" class="legend-label">Retry with feedback</text>
+
+  <!-- ===== BARE-ICON NODE: TICKET (entry point) ===== -->
+  <use href="#i-mail" x="40" y="244" width="32" height="32" class="icon icon-32"/>
+  <text x="56" y="298" class="node-label mid">Ticket</text>
+
+  <!-- ===== CIRCLE NODE: CLASSIFY (transform step) ===== -->
+  <circle cx="200" cy="260" r="44" class="node-rect"/>
+  <text x="200" y="250" class="node-label mid">Classify</text>
+  <use href="#i-search" x="186" y="258" width="28" height="28" class="icon icon-28"/>
+
+  <!-- ===== ROUTER JUNCTION + ROUNDED-ELBOW FAN-OUT ===== -->
+  <line x1="244" y1="260" x2="296.5" y2="260" class="conn-solid"/>
+  <circle cx="300" cy="260" r="3.5" class="junction"/>
+  <path d="M300,256.5 L300,160 Q300,150 310,150 L370,150" class="conn-solid" marker-end="url(#arrow-solid-end)"/>
+  <path d="M303.5,260 L370,260" class="conn-solid" marker-end="url(#arrow-solid-end)"/>
+  <path d="M300,263.5 L300,360 Q300,370 310,370 L370,370" class="conn-solid" marker-end="url(#arrow-solid-end)"/>
+  <text x="312" y="142" class="edge-label">Low</text>
+  <text x="312" y="252" class="edge-label">Med</text>
+  <text x="312" y="362" class="edge-label">High</text>
+
+  <!-- ===== STACKED NODES (label above icon) ===== -->
+  <g transform="translate(380, 114)">
+    <rect width="170" height="72" rx="3" class="node-rect"/>
+    <text x="85" y="26" class="node-label mid">Quick reply</text>
+    <use href="#i-zap" x="71" y="34" width="28" height="28" class="icon icon-28"/>
+  </g>
+  <g transform="translate(380, 224)">
+    <rect width="170" height="72" rx="3" class="node-rect"/>
+    <text x="85" y="26" class="node-label mid">Investigate</text>
+    <use href="#i-file-search" x="71" y="34" width="28" height="28" class="icon icon-28"/>
+  </g>
+  <g transform="translate(380, 334)">
+    <rect width="170" height="72" rx="3" class="node-rect"/>
+    <text x="85" y="26" class="node-label mid">Human handoff</text>
+    <use href="#i-hand" x="71" y="34" width="28" height="28" class="icon icon-28"/>
+  </g>
+
+  <!-- ===== ROUNDED-ELBOW FAN-IN (bus join) ===== -->
+  <path d="M550,150 L590,150 Q600,150 600,160 L600,260" class="conn-solid"/>
+  <path d="M550,370 L590,370 Q600,370 600,360 L600,260" class="conn-solid"/>
+  <path d="M550,260 L626,260" class="conn-solid" marker-end="url(#arrow-solid-end)"/>
+
+  <!-- ===== CIRCLE NODE: VERIFY ===== -->
+  <circle cx="680" cy="260" r="44" class="node-rect"/>
+  <text x="680" y="250" class="node-label mid">Verify</text>
+  <use href="#i-shield-check" x="666" y="258" width="28" height="28" class="icon icon-28"/>
+
+  <line x1="724" y1="260" x2="790" y2="260" class="conn-solid" marker-end="url(#arrow-solid-end)"/>
+
+  <!-- ===== DIAMOND NODE: DECISION ===== -->
+  <path d="M850,220 L900,260 L850,300 L800,260 Z" class="node-rect" stroke-linejoin="round"/>
+  <text x="850" y="264" class="node-label mid">Pass?</text>
+
+  <!-- YES branch -->
+  <line x1="900" y1="260" x2="986" y2="260" class="conn-solid" marker-end="url(#arrow-solid-end)"/>
+  <text x="948" y="250" class="edge-label mid">Yes</text>
+
+  <!-- ===== BARE-ICON NODE: SEND (exit) ===== -->
+  <use href="#i-send" x="996" y="244" width="32" height="32" class="icon icon-32"/>
+  <text x="1012" y="298" class="node-label mid">Send</text>
+
+  <!-- NO branch: rounded-elbow loop back to CLASSIFY -->
+  <path d="M850,300 L850,430 Q850,440 840,440 L210,440 Q200,440 200,430 L200,314" class="conn-dashed" marker-end="url(#arrow-dashed-end)"/>
+  <text x="860" y="340" class="edge-label">No</text>
+
+  <!-- ===== CONCEPT STRIP: state every node can read ===== -->
+  <line x1="40" y1="478" x2="1060" y2="478" class="strip-rule"/>
+  <line x1="40" y1="542" x2="1060" y2="542" class="strip-rule"/>
+  <text x="40" y="514" class="node-label">Shared state</text>
+  <line x1="200" y1="494" x2="200" y2="526" class="strip-div"/>
+  <use href="#i-id-card" x="226" y="498" width="24" height="24" class="icon icon-24"/>
+  <text x="262" y="514" class="node-label">Ticket ID</text>
+  <line x1="372" y1="494" x2="372" y2="526" class="strip-div"/>
+  <use href="#i-files" x="398" y="498" width="24" height="24" class="icon icon-24"/>
+  <text x="434" y="514" class="node-label">History</text>
+  <line x1="544" y1="494" x2="544" y2="526" class="strip-div"/>
+  <use href="#i-signpost" x="570" y="498" width="24" height="24" class="icon icon-24"/>
+  <text x="606" y="514" class="node-label">Route log</text>
+  <line x1="716" y1="494" x2="716" y2="526" class="strip-div"/>
+  <use href="#i-gauge" x="742" y="498" width="24" height="24" class="icon icon-24"/>
+  <text x="778" y="514" class="node-label">Budget</text>
+  <line x1="888" y1="494" x2="888" y2="526" class="strip-div"/>
+  <use href="#i-flag" x="914" y="498" width="24" height="24" class="icon icon-24"/>
+  <text x="950" y="514" class="node-label">Checkpoints</text>
+</svg>
